@@ -1,3 +1,0 @@
-/home/joel/Documents/Projects/openGL/build/CMakeFiles/hello_window.dir
-/home/joel/Documents/Projects/openGL/build/CMakeFiles/edit_cache.dir
-/home/joel/Documents/Projects/openGL/build/CMakeFiles/rebuild_cache.dir
