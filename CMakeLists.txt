@@ -6,7 +6,8 @@ find_package(OpenGL REQUIRED)
 add_executable(hello_window 
     src/config.h 
     src/main.cpp 
-    src/glad.c) 
+    src/glad.c
+    ) 
 
 target_include_directories(hello_window PRIVATE dependencies)
 
