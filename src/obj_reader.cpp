@@ -35,25 +35,32 @@ struct Corner {
 std::vector<ObjVertex> load_obj(const std::string& path) {
     std::ifstream file(path);
     if (!file) throw std::runtime_error("Cannot open OBJ: " + path);
+
     std::vector<Vec3> positions, normals;
     std::vector<ObjVertex> vertices;
     std::string line;
     std::size_t line_number = 0;
+
     while (std::getline(file, line)) {
         ++line_number;
+
         line = line.substr(0, line.find('#'));
         std::istringstream input(line);
         std::string kind;
         input >> kind;
+
         try {
             if (kind == "v" || kind == "vn") {
                 Vec3 value{};
                 if (!(input >> value.x >> value.y >> value.z))
                     throw std::runtime_error("expected three coordinates");
                 (kind == "v" ? positions : normals).push_back(value);
-            } else if (kind == "f") {
+            }
+            
+            else if (kind == "f") {
                 std::vector<Corner> face;
                 std::string token;
+
                 while (input >> token) {
                     auto first = token.find('/');
                     auto second = first == std::string::npos ? std::string::npos : token.find('/', first+1);
@@ -63,11 +70,13 @@ std::vector<ObjVertex> load_obj(const std::string& path) {
                     face.push_back(corner);
                 }
                 if (face.size() < 3) throw std::runtime_error("face needs at least three vertices");
+
                 for (std::size_t i = 1; i+1 < face.size(); ++i) {
                     Corner triangle[]{face[0], face[i], face[i+1]};
                     Vec3 normal = face_normal(positions[triangle[0].position],
                                               positions[triangle[1].position],
                                               positions[triangle[2].position]);
+                                              
                     for (auto corner : triangle)
                         vertices.push_back({positions[corner.position],
                             corner.normal < 0 ? normal : normals[corner.normal]});
