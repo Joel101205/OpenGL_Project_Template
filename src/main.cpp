@@ -71,6 +71,10 @@ int main(int argc, char** argv) {
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(ObjVertex), (void*)offsetof(ObjVertex, normal));
     glEnableVertexAttribArray(1);
 
+    // vertex texture coordinates
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(ObjVertex), (void*)offsetof(ObjVertex, texture));
+    glEnableVertexAttribArray(2);
+
     int mMatrix_loc = glGetUniformLocation(shader, "mMatrix");
     int vMatrix_loc = glGetUniformLocation(shader, "vMatrix");
     int pMatrix_loc = glGetUniformLocation(shader, "pMatrix");
