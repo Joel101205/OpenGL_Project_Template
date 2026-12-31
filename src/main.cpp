@@ -99,6 +99,15 @@ int main(int argc, char** argv) {
     glEnable(GL_DEPTH_TEST);
     glClearColor(0.06f, 0.08f, 0.12f, 1.0f);
 
+    // set texture units
+    glUseProgram(shader);
+    glUniform1i(glGetUniformLocation(shader, "material"), 0);
+
+
+    //enable alpha blending
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+
     while (!glfwWindowShouldClose(window)) {
         glfwPollEvents();
 
@@ -120,7 +129,7 @@ int main(int argc, char** argv) {
         glUniformMatrix4fv(vMatrix_loc, 1, GL_FALSE, view.data.data());
         glUniformMatrix4fv(pMatrix_loc, 1, GL_FALSE, projection.data.data());
 
-        material->use();
+        material->use(0);
 
         glBindVertexArray(vao);
         glDrawArrays(GL_TRIANGLES, 0, static_cast<int>(vertices.size()));
@@ -130,6 +139,7 @@ int main(int argc, char** argv) {
     glDeleteVertexArrays(1, &vao);
     glDeleteBuffers(1, &vbo);
     glDeleteProgram(shader);
+    delete material;
     glfwDestroyWindow(window);
     glfwTerminate();
     return 0;

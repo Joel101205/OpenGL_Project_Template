@@ -28,6 +28,7 @@ Material::~Material() {
     glad_glDeleteTextures(1, &texture);
 }
 
-void Material::use() {
+void Material::use(int unit) {
+    glActiveTexture(GL_TEXTURE0 + unit);
     glBindTexture(GL_TEXTURE_BINDING_2D, texture);
 }
