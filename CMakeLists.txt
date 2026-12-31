@@ -7,6 +7,8 @@ add_executable(hello_window
     src/main.cpp
     src/obj_reader.cpp
     src/glad.c
+    src/config.cpp
+    src/material.cpp
 )
 target_compile_features(hello_window PRIVATE cxx_std_17)
 target_include_directories(hello_window PRIVATE dependencies)

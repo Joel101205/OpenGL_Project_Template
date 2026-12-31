@@ -15,5 +15,5 @@ void main() {
     gl_Position = pMatrix * vertexCamSpace;
   
     normal = mat3(vMatrix * mMatrix) * vertexNormal;
-    textureCoordinates = vertexTextureCoordinates;
+    textureCoordinates = vertexPosition.xy;
 }

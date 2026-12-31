@@ -1,11 +1,6 @@
 #include "config.h"
-#include "obj_reader.h"
-#include "matrix.h"
-#include "orbit_camera.h"
 
-#include <algorithm>
 #include <cstddef>
-#include <cmath>
 #include <stdexcept>
 
 unsigned int make_shader(const std::string& vertex_path, const std::string& fragment_path);
@@ -41,11 +36,13 @@ int main(int argc, char** argv) {
     std::vector<ObjVertex> vertices;
 
     unsigned int shader = 0;
+    Material* material;
 
     try {
         vertices = load_obj(argc > 1 ? argv[1] : PROJECT_ROOT "/assets/terrain.obj");
         shader = make_shader(PROJECT_ROOT "/src/shaders/vertex.vert",
                              PROJECT_ROOT "/src/shaders/fragment.frag");
+        material = new Material("../assets/ground.jpg");
 
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
@@ -122,6 +119,8 @@ int main(int argc, char** argv) {
         glUniformMatrix4fv(mMatrix_loc, 1, GL_FALSE, model.data.data());
         glUniformMatrix4fv(vMatrix_loc, 1, GL_FALSE, view.data.data());
         glUniformMatrix4fv(pMatrix_loc, 1, GL_FALSE, projection.data.data());
+
+        material->use();
 
         glBindVertexArray(vao);
         glDrawArrays(GL_TRIANGLES, 0, static_cast<int>(vertices.size()));

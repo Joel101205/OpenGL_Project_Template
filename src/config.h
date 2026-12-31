@@ -8,3 +8,8 @@
 #include <string>
 
 #include <vector>
+
+#include "obj_reader.h"
+#include "matrix.h"
+#include "orbit_camera.h"
+#include "material.h"
